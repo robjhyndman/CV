@@ -80,7 +80,7 @@ The `cv-pdf` format (defined in `_extensions/`) provides:
 
 ## Environment
 
-- **R environment**: Managed by `uvr` (see `uvr.toml` and `uvr.lock`)
-  - `make` runs `uvr sync` first; run it manually if dependencies are missing
+- **R environment**: Managed by `rig` (see `rproj.toml` and `rproj.lock`)
+  - `make` runs `rig proj sync` first; run it manually if dependencies are missing
 - **Project structure**: Standard R project (`CV.Rproj`)
-- **Configuration**: `.Renviron` and `.Rprofile` for local settings
+- **Configuration**: `.Renviron` sets up the rig project library

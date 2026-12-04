@@ -1,7 +1,10 @@
 [project]
 name = "CV"
+version = "0.1.0"
+type = "project"
 
 [dependencies]
+R = ">= 4.6"
 AsioHeaders = "*"
 BH = "*"
 DBI = "*"
@@ -157,7 +160,9 @@ xml2 = "*"
 xmlparsedata = "*"
 xtable = "*"
 yaml = "*"
+pkgmeta = { git = "https://github.com/robjhyndman/pkgmeta.git" }
 
-[dependencies.pkgmeta]
-git = "robjhyndman/pkgmeta"
-
+[tool.rig]
+# manylinux binaries bundle their system libraries, so they don't depend on the
+# Ubuntu release (rig treats Ubuntu 26.04 as 24.04, whose xml2 won't load here)
+platforms = ["x86_64-unknown-linux-gnu"]
