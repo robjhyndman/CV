@@ -6,6 +6,9 @@ export PATH := $(TEXLIVE_BIN):$(PATH)
 # unless told to read it.
 RSCRIPT := R_ENVIRON_USER=$(HOME)/.Renviron .rvenv/bin/Rscript
 
+export WEBSITE_DIR ?= $(HOME)/git/robjhyndman.com
+export VAULT_DIR   ?= $(HOME)/Obsidian
+
 # Everything that, if changed, requires tar_make() to do real work.
 INPUTS := _targets.R _quarto.yml $(wildcard R/*.R) $(wildcard *.qmd) \
           $(wildcard _extensions/cv/*) rjhpubs.bib rjhreports.bib \
@@ -17,7 +20,7 @@ PDFS   := RobHyndmanCV.pdf RobHyndman_1page.pdf RobHyndman_2page.pdf RobHyndman_
 STAMPDIR := .make
 STAMP    := $(STAMPDIR)/targets-$(shell date +%F)
 
-default: targets
+default: targets papers
 
 # Rebuild only if the day, an input or an output PDF has changed.
 # (A missing PDF counts as out of date via the empty rule below.)
@@ -29,6 +32,12 @@ $(STAMP): $(INPUTS) $(PDFS) $(STAMPDIR)/synced
 	@touch $@
 
 $(PDFS): ;
+
+# Update the website's publication pages and the Obsidian notes from the bib files.
+# Either is skipped on a machine that doesn't have it.
+papers: targets
+	@if [ -d $(WEBSITE_DIR) ]; then $(RSCRIPT) scripts/sync_bib_fields.R; fi
+	@if [ -d $(VAULT_DIR) ]; then /usr/bin/python3 -I scripts/sync_all.py --apply; fi
 
 # Only sync packages when the dependencies have changed (or: make sync)
 $(STAMPDIR)/synced: rproj.toml rproj.lock | $(STAMPDIR)
@@ -47,4 +56,4 @@ clean:
 	@rm -f $(STAMPDIR)/targets-*
 	@rm -rf $(HOME)/.cache/R/pkgmeta
 
-.PHONY: default targets sync clean
+.PHONY: default targets papers sync clean

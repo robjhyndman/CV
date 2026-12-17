@@ -251,3 +251,4 @@ Rpackages.Rout
 # in .rvenvlib instead.
 /.rvenv/
 # rig rvenv end
+__pycache__/

@@ -5,6 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Build Commands
 
 - **Build all CV versions**: `make` (runs `targets::tar_make()`)
+- **Sync papers only**: `make papers` (also run by `make`) updates the website and Obsidian vault from the bib files
 - **Clean build artifacts**: `make clean` (runs `targets::tar_destroy(destroy = "objects")`, which forces a full rebuild without deleting `_targets/meta/meta` or `_targets/.gitignore`)
 - **Restore R dependencies**: `rig proj sync` (run automatically by `make`) if packages are missing; `make sync` upgrades them
 
@@ -32,6 +33,14 @@ All `.qmd` files use the custom `cv-pdf` Quarto format (defined in `_extensions/
 - `packages.R` — fetches R package metadata from CRAN/GitHub, generates `Rpackages.bib`
 - `add_bib_section.R` — renders `refsection` LaTeX blocks from `BibEntry` lists; optionally annotates with citation counts via fuzzy title matching
 - `pretty.R` — `baretable()` for LaTeX tables, `dollars()` for currency formatting
+
+### Sync Scripts (`scripts/`)
+
+Run by `make` after the CVs are built; each is skipped if its destination isn't on the machine. They write to other repos.
+
+- `sync_bib_fields.R` — updates or creates `publications/` pages in `~/git/robjhyndman.com` from `rjhpubs.bib`
+- `sync_all.py` — runs the Obsidian (`~/Obsidian`) syncs: `sync_packages.py`, `sync_publications.py` (author spellings in `publications_people_map.yml`), `people_sections.py`. Run with `/usr/bin/python3 -I`; dry run unless `--apply`. They import `fm.py` from the vault's `.claude/scripts/`.
+- Set `WEBSITE_DIR` or `VAULT_DIR` to test on a copy.
 
 ### Bibliography Files
 
